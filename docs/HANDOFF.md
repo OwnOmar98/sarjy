@@ -56,7 +56,7 @@ Manually tested end to end, repeatedly, including live conversation in both lang
 - Clean disconnect via a Stop button; the agent session tears down correctly on the backend.
 - CI is green on both `web` (typecheck + build) and `agent` (lint) for push and PR triggers, plus a third workflow (`eval.yml`) running the real latency scorecard on every push to `main`.
 - Local dev infra (Postgres+pgvector, Redis) is live via `npm run docker:up`, schema applied, and connectivity verified end to end using the exact connection strings the agent uses.
-- **Deployed and live**, not just locally: web on Vercel (https://sarjy-eight.vercel.app), agent worker on LiveKit Cloud (auto-deploys on push to `main` via `.github/workflows/agent-deploy.yml`), Postgres on Neon, Redis on Upstash. Verified with a real end-to-end browser session against the deployed stack, not just local dev.
+- **Deployed and verified live**, not just locally: web on Cloudflare Workers, agent worker on Fly.io (both deployed from GitHub Actions on push to `main`), LiveKit Cloud for transport, Postgres on Neon, Redis on Upstash. Verified with a real end-to-end browser session against the deployed stack. The hosted demo has since been taken down to avoid hosting costs; run it locally with the steps in section 6.
 
 **Latency pillar — done, not stubbed:**
 
@@ -343,7 +343,7 @@ Required env vars: `web/.env` (LiveKit URL/keys), `agent/.env` (LiveKit, Groq, G
 
 ## 7. Links
 
-- **Live**: https://sarjy-eight.vercel.app
+- **Live demo**: taken down after the review (see README); run locally.
 - Repo: https://github.com/OwnOmar98/sarjy (merged PRs #1–#7 cover the full build)
 - PRD/TDD: `docs/PRD.md` (`docs/PRD.pdf` for sharing)
 - Design direction: `PRODUCT.md`
